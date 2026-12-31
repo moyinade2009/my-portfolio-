@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CGPA Calculator</title>
+  <link rel="stylesheet" href="cgpa.css">
+</head>
+<body>
+  <main class="card">
+    <a class="portfolio-back" href="CODE.HTML"><span aria-hidden="true">&#8592;</span> Back to portfolio</a>
+    <header class="top">
+      <h1>CGPA calculator</h1>
+      <div class="scale" role="group" aria-label="Grading scale">
+        <button type="button" class="seg on" data-scale="5" aria-pressed="true">5.0 scale</button>
+        <button type="button" class="seg" data-scale="4" aria-pressed="false">4.0 scale</button>
+      </div>
+    </header>
+
+    <section class="prev" aria-labelledby="prev-title">
+      <h2 id="prev-title">Previous record <span>(optional)</span></h2>
+      <div class="prev-fields">
+        <label>Current CGPA
+          <input id="prevCgpa" type="number" step="0.01" min="0" inputmode="decimal" placeholder="e.g. 3.85">
+        </label>
+        <label>Units completed
+          <input id="prevUnits" type="number" step="1" min="0" inputmode="numeric" placeholder="e.g. 72">
+        </label>
+      </div>
+      <p class="msg" id="prevMsg" role="alert"></p>
+    </section>
+
+    <section aria-labelledby="courses-title">
+      <h2 id="courses-title">This semester</h2>
+      <div class="head-row" aria-hidden="true"><span>Course</span><span>Units</span><span>Grade</span><span></span></div>
+      <div id="rows"></div>
+      <button type="button" class="add" id="addRow">Add course</button>
+    </section>
+
+    <section class="results" aria-live="polite">
+      <div class="out"><span class="label">Semester GPA</span><strong id="gpa">–</strong></div>
+      <div class="out main"><span class="label">Cumulative CGPA</span><strong id="cgpa">–</strong></div>
+      <div class="out"><span class="label">Total units</span><strong id="units">0</strong></div>
+      <p class="class" id="degree"></p>
+    </section>
+
+    <button type="button" class="reset" id="reset">Clear all</button>
+  </main>
+  <script src="cgpa.js"></script>
+</body>
+</html>
